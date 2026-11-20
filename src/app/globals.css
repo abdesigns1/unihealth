@@ -1,26 +1,116 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Montserrat Variable", "Avenir Next", sans-serif;
+  --font-heading: "Montserrat Variable", "Avenir Next", sans-serif;
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: dark;
+  --uh-forest: #0b2106;
+  --uh-forest-deep: #071806;
+  --uh-forest-mid: #163908;
+  --uh-black: #030503;
+  --uh-surface: #181818;
+  --uh-surface-raised: #262925;
+  --uh-lime: #a6e90b;
+  --uh-green: #54c319;
+  --uh-green-deep: #277c0d;
+  --uh-text: #d0e5c8;
+  --uh-text-muted: #adbea7;
+
+  --background: var(--uh-forest);
+  --foreground: var(--uh-text);
+  --card: var(--uh-surface);
+  --card-foreground: var(--uh-text);
+  --popover: var(--uh-surface);
+  --popover-foreground: var(--uh-text);
+  --primary: var(--uh-lime);
+  --primary-foreground: var(--uh-forest-deep);
+  --secondary: var(--uh-forest-mid);
+  --secondary-foreground: var(--uh-text);
+  --muted: var(--uh-surface-raised);
+  --muted-foreground: var(--uh-text-muted);
+  --accent: var(--uh-green);
+  --accent-foreground: var(--uh-forest-deep);
+  --destructive: #dc5d5d;
+  --border: #607056;
+  --input: #72816e;
+  --ring: var(--uh-lime);
+  --radius: 0.375rem;
+  --sidebar: var(--uh-forest-mid);
+  --sidebar-foreground: var(--uh-text);
+  --sidebar-primary: var(--uh-lime);
+  --sidebar-primary-foreground: var(--uh-forest-deep);
+  --sidebar-accent: var(--uh-green-deep);
+  --sidebar-accent-foreground: var(--uh-text);
+  --sidebar-border: #43603b;
+  --sidebar-ring: var(--uh-lime);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-width: 320px;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--uh-lime);
+    outline-offset: 3px;
+  }
 }

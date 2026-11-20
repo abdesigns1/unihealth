@@ -1,0 +1,100 @@
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.search {
+  display: flex;
+  width: 100%;
+  height: 48px;
+  padding: 0 17px 0 43px;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--uh-surface-raised);
+  transition: background 150ms ease;
+}
+
+.search:focus-within {
+  background: #303a2e;
+  outline: 2px solid var(--uh-green);
+  outline-offset: 2px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--uh-text);
+  font-size: 16px;
+  font-weight: 600;
+  outline: 0;
+}
+
+.input::placeholder {
+  color: #758071;
+  opacity: 1;
+}
+
+.submit {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #758071;
+  cursor: pointer;
+}
+
+.submit:hover,
+.submit:focus-visible {
+  color: var(--uh-text);
+}
+
+.message {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(380px, 90vw);
+  margin: 0;
+  padding: 12px 15px;
+  border: 1px solid var(--uh-green);
+  border-radius: var(--radius-lg);
+  background: var(--uh-surface);
+  color: var(--uh-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  box-shadow: 0 12px 28px #0007;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .search {
+    padding-left: 20px;
+  }
+
+  .input {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .search {
+    height: 42px;
+    padding-right: 12px;
+  }
+}

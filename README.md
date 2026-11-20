@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UniHealth frontend
 
-## Getting Started
+Next.js App Router frontend for UniHealth. The public homepage and login screen are implemented from supplied desktop screenshots; patient and hospital areas await their screens and backend contracts.
 
-First, run the development server:
+## Start locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. If that port is occupied, Next.js prints the alternate URL in the terminal.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run format         # Apply Prettier
+npm run format:check   # Verify formatting
+npm run lint
+npx next typegen
+npx tsc --noEmit
+npm run build         # Uses Webpack for the production build
+```
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/(public)/page.tsx`: homepage composition and design statistics.
+- `src/features/public-site/components/`: header, background artwork, and role selector.
+- `src/app/(auth)/sign-in/page.tsx`: login route and role selection from the URL.
+- `src/features/auth/components/`: shared role selector, login layout, provider buttons, and email form.
+- `public/illustrations/`: temporary clinician and patient cutouts for the login layout.
+- `src/components/brand/`: UniHealth logo component.
+- `src/app/globals.css`: shared color, font, and component tokens.
+- `docs/PROJECT_STRUCTURE.md`: planned routes and folder responsibilities.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The shared typeface is a locally bundled Montserrat variable font. Tailwind runs through PostCSS so it can coexist with scoped CSS Modules. The homepage's role selector changes the sign-up link based on the chosen role. The phone-number field accepts input but does not send it anywhere until verified ID lookup is connected.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The login screen is available at `/sign-in?role=personnel` and `/sign-in?role=patient`. Google and Apple buttons show a clear unavailable notice until OAuth is connected. Email opens an accessible form, but its submit handler sends no credentials yet. The role, provider selection, and email form are separate components so authentication can be wired in without changing the layout. The sign-up destination is a planned route. Replace the temporary login illustrations with the original design exports when available.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The homepage statistics are copied from the design and must be replaced with verified figures before launch. The homepage logo and favicon use the supplied PNG. The wave backdrop is recreated from the screenshot.

@@ -1,0 +1,26 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.signup {
+  margin-top: 41px;
+  color: var(--uh-lime);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.signup:hover {
+  color: #c5ff42;
+}
+
+@media (max-width: 640px) {
+  .signup {
+    margin-top: 24px;
+    font-size: 32px;
+  }
+}
