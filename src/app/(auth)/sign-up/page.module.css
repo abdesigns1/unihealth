@@ -1,0 +1,49 @@
+.page {
+  min-height: 100svh;
+  padding: 20px 20px 45px;
+  background: var(--uh-forest);
+}
+.logo {
+  display: block;
+  width: 132px;
+  margin: 0 auto 24px;
+}
+.formCard {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 28px clamp(20px, 6vw, 110px);
+  background: #d8d8d8;
+  color: #fff;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.heading h1 {
+  margin: 0 0 16px;
+  color: #205f0e;
+  font-size: clamp(25px, 3vw, 38px);
+  text-align: center;
+  text-transform: uppercase;
+}
+.heading a {
+  color: #103b0a;
+  font-size: 30px;
+  text-decoration: none;
+}
+.note {
+  margin: 0 0 20px;
+  color: #3d5637;
+  font-size: 13px;
+}
+.hospitalLink {
+  margin: 20px 0 0;
+  color: #3d5637;
+  font-size: 14px;
+  text-align: center;
+}
+.hospitalLink a {
+  color: #1e5d0d;
+  font-weight: 700;
+}

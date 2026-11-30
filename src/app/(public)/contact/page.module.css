@@ -1,0 +1,33 @@
+.page {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--uh-forest);
+}
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(690px, calc(100% - 40px));
+  margin: 35px auto 80px;
+  padding: 35px;
+  border: 1px solid #6b8c60;
+  background: #102808ee;
+}
+.content h1 {
+  margin: 0 0 12px;
+  color: #d5e8ce;
+  font-size: 35px;
+}
+.content p {
+  color: #c3d8bb;
+  line-height: 1.5;
+}
+@media (max-width: 650px) {
+  .content {
+    padding: 20px;
+  }
+  .content h1 {
+    font-size: 27px;
+  }
+}

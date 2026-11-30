@@ -79,7 +79,7 @@ export function SignInScreen({ initialRole }: SignInScreenProps) {
           <h1 className={styles.title}>Log in</h1>
           <div className={styles.formArea}>
             {activeMethod === "email" ? (
-              <EmailSignInForm onBack={() => setActiveMethod(null)} />
+              <EmailSignInForm onBack={() => setActiveMethod(null)} role={role} />
             ) : (
               <AuthMethodButtons onSelect={handleMethodSelect} />
             )}

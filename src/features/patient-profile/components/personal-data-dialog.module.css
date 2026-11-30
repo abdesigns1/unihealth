@@ -1,0 +1,120 @@
+.dialog {
+  width: min(1000px, calc(100% - 30px));
+  max-height: min(90svh, 900px);
+  margin: auto;
+  padding: 24px clamp(18px, 6vw, 110px);
+  border: 0;
+  background: #d8d8d8;
+  color: #fff;
+  box-shadow: 0 25px 80px #0009;
+}
+.dialog::backdrop {
+  background: #021a02bb;
+}
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header h2 {
+  margin: 0 0 26px;
+  color: #205f0e;
+  font-size: clamp(25px, 3vw, 38px);
+  text-align: center;
+  text-transform: uppercase;
+}
+.header button {
+  position: absolute;
+  top: -10px;
+  right: -50px;
+  border: 0;
+  background: none;
+  color: #103b0a;
+  cursor: pointer;
+  font-size: 30px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form label,
+.nameRow {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 22px;
+  border-radius: 7px;
+  background: #3a3d3a;
+  font-size: 18px;
+  font-weight: 600;
+}
+.form label input,
+.form label select,
+.form textarea,
+.nameRow input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  outline: 0;
+}
+.form input::placeholder {
+  color: #858885;
+}
+.form textarea {
+  resize: vertical;
+}
+.nameRow span {
+  white-space: nowrap;
+}
+.twoColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.address {
+  min-height: 100px !important;
+}
+.form select option {
+  background: #3a3d3a;
+}
+.submit {
+  align-self: center;
+  min-width: 250px;
+  padding: 10px 30px;
+  border: 0;
+  border-radius: 7px;
+  background: #3a3d3a;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+.form p {
+  margin: 0;
+  color: #175409;
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+  .nameRow {
+    flex-wrap: wrap;
+  }
+  .nameRow input {
+    flex-basis: 25%;
+  }
+  .header button {
+    right: 0;
+  }
+  .form label,
+  .nameRow {
+    font-size: 14px;
+  }
+}

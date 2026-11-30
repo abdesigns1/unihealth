@@ -1,56 +1,38 @@
 # UniHealth project structure
 
-The app uses one Next.js App Router project for the public, patient, and hospital experiences. Route groups in parentheses organize code without changing the URL. The working home page is at `src/app/(public)/page.tsx` and still serves `/`.
+Route groups organize the App Router without changing URLs. A route file composes a screen; reusable layout and behavior live in components and features.
 
 ```text
 public/
-  brand/                    Approved UniHealth logo and marks
-  illustrations/            Public imagery and illustrations
+  brand/                     Approved UniHealth logo
+  illustrations/             Login artwork
 src/
   app/
-    (public)/               Home, hospitals directory, contact, ID lookup
-    (auth)/                 Patient and medical-personnel sign-in/sign-up
-    (patient)/patient/      Patient profile, records, history, visits, sharing
-    (hospital)/hospital/    Facility onboarding, patient search and view
-    globals.css             Global styles and design tokens
-    layout.tsx              Root document layout
+    (public)/                Home, hospitals, contact
+    (auth)/                  Sign-in and role-aware sign-up
+    (patient)/patient/       Profile, records, vitals, visits, sharing
+    (hospital)/hospital/     Facility search, registration redirect, patient preview
+    globals.css              Fonts and shared design tokens
+    layout.tsx               Root document layout
   components/
-    ui/                     Installed shadcn/ui primitives
-    brand/                  UniHealth-specific visual components
-    layouts/                Headers, navigation and dashboard shells
-    feedback/               Loading, empty, error and dialog states
+    brand/                   Logo component
+    feedback/                Demo action feedback
+    layouts/                 Dashboard shell and panel
+    ui/                      Installed shadcn primitives
   features/
-    auth/                   Authentication UI and validation
-    public-site/            Directory, contact and ID lookup UI
-    patient-profile/        Personal and health details
-    medical-records/        Results and provenance display
-    health-history/         Conditions and history display
-    visits/                 Hospitals visited
-    documents/              Private document UI
-    consent/                Facility choice and access-code UI
-    facilities/             Registration and authorized patient access UI
-  lib/
-    server/                 Future server-only API, session and access checks
-    format/                 Dates, values and units
-    utils.ts                Shared pure helpers
-  providers/                Narrow client-side providers as needed
-  styles/                   Additional design tokens if needed
-  types/                    Cross-feature types
-  mocks/                    Synthetic development fixtures only
-tests/
-  e2e/                     Patient and facility journeys
-  contracts/               API contracts and denial cases
-  accessibility/           Keyboard, screen-reader and layout checks
+    auth/                    Role selector and sign-in UI
+    consent/                 Facility choice and access-code screen
+    facilities/              Hospital search, registration, patient preview
+    patient-profile/         Profile, personal data, records and history UI
+    public-site/             Site header, backdrop, lookup, contact UI
+  mocks/                     Fictional fixture data, isolated from routes
+  lib/                       Shared utilities and future API adapters
+  types/                     Future shared API and domain types
+docs/
+  BACKEND_HANDOFF.md         API and authorization handoff
+  PROJECT_STRUCTURE.md      This guide
 ```
 
-Folders for unfinished screens contain `.gitkeep` so the structure is tracked without adding visible placeholder pages. Add a `page.tsx` only when that screen is implemented. This avoids publishing unfinished patient or hospital routes.
+The locally bundled Montserrat variable font, colors, and common tokens are in `src/app/globals.css`. CSS Modules keep each screen's layout scoped. The same `DashboardShell` and `DashboardPanel` are used across patient views, so header, sidebar, and panel changes stay consistent.
 
-## Ownership rules
-
-- Keep route files in `src/app` small: compose features and handle route-level loading or errors there.
-- Keep reusable product behavior in `src/features`; keep generic primitives in `src/components/ui`.
-- Keep backend calls and access checks in `src/lib/server`, and repeat authorization at the backend for every sensitive request. A route folder or hidden button is not an access control.
-- Store only approved public assets under `public/`. Never place uploaded medical documents there.
-- Use fictional records in `src/mocks` until the backend is ready.
-
-For the detailed target tree and rationale, see the UniHealth Project Structure document prepared during planning.
+Keep private medical documents out of `public/`. Replace fixture imports with a typed data layer when endpoints are available. The server must check access independently for every request; a protected route or hidden control in this frontend is insufficient.

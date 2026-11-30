@@ -1,0 +1,76 @@
+.facilityRow {
+  display: grid;
+  min-height: 157px;
+  padding: 28px 45px;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 22px;
+  border: 1px solid #747874;
+  color: #838a82;
+  font-size: 23px;
+}
+.facilityRow label {
+  text-align: center;
+}
+.facilityRow select {
+  width: 100%;
+  min-height: 94px;
+  padding: 16px;
+  border: 1px solid #747874;
+  background: #303330;
+  color: #e0e9dc;
+  font-size: 19px;
+}
+.addButton {
+  min-width: 290px;
+  min-height: 40px;
+  border: 1px solid #889383;
+  background: #216606;
+  color: #b3d5a6;
+  cursor: pointer;
+  font-size: 24px;
+}
+.accessActions {
+  display: flex;
+  width: min(100%, 875px);
+  margin-top: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #cfe5c9;
+}
+.accessActions button {
+  padding: 12px 25px;
+  border: 1px solid #8dab85;
+  background: #d8f7cb;
+  color: #1e5e0d;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 700;
+}
+.notice {
+  margin: 15px 0 0;
+  color: #d2e8cc;
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .facilityRow {
+    padding: 18px;
+    grid-template-columns: 1fr;
+    font-size: 18px;
+  }
+  .facilityRow label {
+    text-align: left;
+  }
+  .facilityRow select {
+    min-height: 55px;
+    font-size: 15px;
+  }
+  .accessActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .accessActions button {
+    font-size: 17px;
+  }
+}

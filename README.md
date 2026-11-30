@@ -1,6 +1,6 @@
 # UniHealth frontend
 
-Next.js App Router frontend for UniHealth. The public homepage and login screen are implemented from supplied desktop screenshots; patient and hospital areas await their screens and backend contracts.
+Next.js App Router frontend for UniHealth, built from the supplied screen designs. Public pages, patient dashboard, and hospital preview share a design system. The deployed API is reachable at `https://kenny-backend-qbmg.onrender.com/api/v1/`. Some auth routes and the Google callback still need backend fixes; see the handoff document.
 
 ## Start locally
 
@@ -9,32 +9,45 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. If that port is occupied, Next.js prints the alternate URL in the terminal.
+Open `http://localhost:3000`.
 
-## Quality checks
+For a fresh checkout, copy `.env.example` to `.env.local`, set the HTTPS backend base URL ending in `/api/v1/`, and generate a session secret with `openssl rand -base64 32`. With a backend URL set, patient and hospital routes require a signed-in session. Without it, they show fictional previews. Never add real medical data to `src/mocks`.
+
+## Screens
+
+| Route                         | Screen                                              |
+| ----------------------------- | --------------------------------------------------- |
+| `/`                           | Home and phone ID lookup preview                    |
+| `/hospitals`                  | Hospital directory                                  |
+| `/contact`                    | Contact form preview                                |
+| `/sign-in?role=patient`       | Patient sign-in UI                                  |
+| `/sign-in?role=personnel`     | Medical personnel sign-in UI                        |
+| `/sign-up?role=patient`       | Patient personal data form                          |
+| `/sign-up?role=personnel`     | Hospital registration form                          |
+| `/verify-account`             | Deferred until backend route is ready               |
+| `/resend-verification`        | Resend verification email                           |
+| `/forgot-password`            | Deferred until backend route is ready               |
+| `/reset-password`             | Deferred until backend route is ready               |
+| `/patient`                    | Patient profile, health details, document upload UI |
+| `/patient/medical-records`    | Medical records                                     |
+| `/patient/vital-history`      | Vital history                                       |
+| `/patient/hospitals-visited`  | Hospitals visited                                   |
+| `/patient/share`              | Facility selection and access code UI               |
+| `/hospital`                   | Hospital patient ID search                          |
+| `/hospital/profile`           | Medical personnel and hospital profile              |
+| `/hospital/access-logs`       | Medical personnel patient access history            |
+| `/hospital/patients/UH570115` | Fictional patient preview                           |
+
+Without a backend URL, use ID `UH570115` in the hospital search and phone `07000000000` in the homepage lookup to explore fictional previews. These routes do **not** grant access to actual records. With a backend URL, email registration and login submit to the backend, and patient reads require an authenticated session. Google sign-in and access-code creation remain unavailable; the deployed Google route currently points its callback to `localhost:5000`.
+
+## Checks
 
 ```bash
-npm run format         # Apply Prettier
-npm run format:check   # Verify formatting
+npm run format:check
 npm run lint
 npx next typegen
 npx tsc --noEmit
-npm run build         # Uses Webpack for the production build
+npm run build
 ```
 
-## Where things live
-
-- `src/app/(public)/page.tsx`: homepage composition and design statistics.
-- `src/features/public-site/components/`: header, background artwork, and role selector.
-- `src/app/(auth)/sign-in/page.tsx`: login route and role selection from the URL.
-- `src/features/auth/components/`: shared role selector, login layout, provider buttons, and email form.
-- `public/illustrations/`: temporary clinician and patient cutouts for the login layout.
-- `src/components/brand/`: UniHealth logo component.
-- `src/app/globals.css`: shared color, font, and component tokens.
-- `docs/PROJECT_STRUCTURE.md`: planned routes and folder responsibilities.
-
-The shared typeface is a locally bundled Montserrat variable font. Tailwind runs through PostCSS so it can coexist with scoped CSS Modules. The homepage's role selector changes the sign-up link based on the chosen role. The phone-number field accepts input but does not send it anywhere until verified ID lookup is connected.
-
-The login screen is available at `/sign-in?role=personnel` and `/sign-in?role=patient`. Google and Apple buttons show a clear unavailable notice until OAuth is connected. Email opens an accessible form, but its submit handler sends no credentials yet. The role, provider selection, and email form are separate components so authentication can be wired in without changing the layout. The sign-up destination is a planned route. Replace the temporary login illustrations with the original design exports when available.
-
-The homepage statistics are copied from the design and must be replaced with verified figures before launch. The homepage logo and favicon use the supplied PNG. The wave backdrop is recreated from the screenshot.
+See [project structure](docs/PROJECT_STRUCTURE.md) and [backend handoff](docs/BACKEND_HANDOFF.md) for code ownership and integration requirements.

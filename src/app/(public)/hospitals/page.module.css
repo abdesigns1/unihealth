@@ -1,0 +1,88 @@
+.page {
+  position: relative;
+  min-height: 1024px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--uh-forest);
+}
+.content {
+  position: relative;
+  z-index: 1;
+  width: min(1060px, calc(100% - 48px));
+  margin: 23px auto 0;
+}
+.groups {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  column-gap: 78px;
+  row-gap: 43px;
+}
+.groupTitle {
+  margin: 0 0 16px;
+  color: #9db397;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.group ul {
+  margin: 0;
+  padding-left: 23px;
+  color: #9db397;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.hospitalName {
+  text-decoration: underline;
+}
+.disclaimer {
+  max-width: 700px;
+  margin: 38px 0 0;
+  color: #a7bca1;
+  font-size: 12px;
+}
+.statistics {
+  display: grid;
+  max-width: 850px;
+  margin: 105px auto 50px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+.statistics div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.statistics strong {
+  color: var(--uh-text-muted);
+  font-size: 34px;
+  font-weight: 400;
+}
+.statistics span {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+@media (max-width: 760px) {
+  .page {
+    min-height: 100svh;
+  }
+  .content {
+    margin-top: 45px;
+  }
+  .groups {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .statistics {
+    margin-top: 60px;
+  }
+  .statistics strong {
+    font-size: 23px;
+  }
+  .statistics span {
+    font-size: 12px;
+  }
+}

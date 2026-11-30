@@ -1,6 +1,7 @@
 import { HomeBackdrop } from "@/features/public-site/components/home-backdrop";
 import { RoleSelector } from "@/features/public-site/components/role-selector";
 import { SiteHeader } from "@/features/public-site/components/site-header";
+import { isBackendConfigured } from "@/lib/server/backend";
 
 import styles from "./page.module.css";
 
@@ -42,7 +43,7 @@ export default function HomePage() {
   return (
     <main className={styles.page}>
       <HomeBackdrop />
-      <SiteHeader />
+      <SiteHeader connected={isBackendConfigured()} />
 
       <div className={styles.content}>
         <section aria-labelledby="home-title" className={styles.hero}>

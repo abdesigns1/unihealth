@@ -1,0 +1,90 @@
+.card {
+  margin: 28px 0;
+  padding: 24px 30px;
+  border: 1px solid #70816d;
+  background: #222;
+  color: #d1e6ca;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  color: #f0f6eb;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.card p {
+  max-width: 680px;
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+
+.card dl {
+  display: grid;
+  margin: 0;
+  gap: 14px;
+}
+
+.card dl div {
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.card dt {
+  color: #a9b8a5;
+}
+
+.card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card code {
+  display: inline-block;
+  padding: 4px 9px;
+  background: #103209;
+  color: #d8f7cb;
+  font: inherit;
+  letter-spacing: 0.08em;
+  user-select: text;
+}
+
+.actions {
+  display: flex;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions button {
+  padding: 9px 18px;
+  border: 1px solid #8dab85;
+  background: #216606;
+  color: #e6f7df;
+  cursor: pointer;
+  font: inherit;
+}
+
+.actions button:hover {
+  background: #31810e;
+}
+
+.card .notice {
+  margin: 12px 0 0;
+  color: #b9cdb5;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .card {
+    padding: 18px;
+  }
+
+  .card dl div {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}

@@ -1,0 +1,162 @@
+.content {
+  display: grid;
+  padding: 20px 18px 38px;
+  gap: 24px;
+  color: #d1e6ca;
+}
+
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.form > label {
+  display: grid;
+  gap: 9px;
+}
+
+.form input:not([type="checkbox"]),
+.form select {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1px solid #7c9275;
+  border-radius: 4px;
+  background: #303330;
+  color: #f0f8eb;
+  font: inherit;
+}
+
+.form fieldset {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #747874;
+}
+
+.form legend {
+  padding-inline: 7px;
+}
+
+.scopes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scopes label,
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.scopes input,
+.consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #64c839;
+}
+
+.form button,
+.grants button {
+  width: fit-content;
+  padding: 11px 22px;
+  border: 1px solid #8dab85;
+  background: #d8f7cb;
+  color: #1e5e0d;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.form button:disabled,
+.grants button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.notice {
+  margin: 0;
+  color: #d2e8cc;
+  line-height: 1.5;
+}
+
+.issued {
+  padding: 20px;
+  border: 1px solid #a5ca91;
+  background: #133d0a;
+}
+
+.issued p {
+  margin: 0 0 12px;
+}
+
+.issued p:last-child {
+  margin: 12px 0 0;
+}
+
+.issued strong {
+  display: block;
+  width: fit-content;
+  padding: 12px 22px;
+  background: #d8f7cb;
+  color: #174f0c;
+  font-size: 27px;
+  letter-spacing: 0.1em;
+}
+
+.grants {
+  border-top: 1px solid #677b61;
+  padding-top: 20px;
+}
+
+.grants h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.grants ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.grants li {
+  display: flex;
+  padding: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid #747874;
+}
+
+.grants li div {
+  display: grid;
+  gap: 5px;
+}
+
+.grants small,
+.grants span {
+  color: #a9b8a5;
+  text-transform: capitalize;
+}
+
+@media (max-width: 650px) {
+  .content {
+    padding-inline: 2px;
+  }
+
+  .scopes {
+    grid-template-columns: 1fr;
+  }
+
+  .grants li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

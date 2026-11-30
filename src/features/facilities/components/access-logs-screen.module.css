@@ -1,0 +1,30 @@
+.logs {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.logs li {
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  border: 1px solid #758372;
+  background: #222;
+  color: #c5d6c0;
+}
+.logs strong {
+  color: #e0f2d8;
+}
+.logs time {
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .logs li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

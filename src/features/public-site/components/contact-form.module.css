@@ -1,0 +1,35 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #d5e8ce;
+  font-weight: 600;
+}
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #6b8c60;
+  border-radius: 5px;
+  background: #202d1d;
+  color: #fff;
+}
+.form button {
+  align-self: flex-start;
+  padding: 11px 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--uh-lime);
+  color: #102808;
+  cursor: pointer;
+  font-weight: 700;
+}
+.form p {
+  margin: 0;
+  font-size: 14px;
+}

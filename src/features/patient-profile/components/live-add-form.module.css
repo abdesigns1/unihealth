@@ -1,0 +1,54 @@
+.details {
+  margin: 20px auto;
+  color: #d8f3d2;
+}
+.details summary {
+  width: min(290px, 100%);
+  margin: auto;
+  padding: 6px 20px;
+  border: 1px solid #728d68;
+  background: #1e650e;
+  cursor: pointer;
+  text-align: center;
+}
+.details form {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+  margin: 22px auto;
+}
+.details label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  text-align: left;
+}
+.details input,
+.details textarea,
+.details select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid #778b73;
+  border-radius: 3px;
+  background: #f7faf5;
+  color: #1b2918;
+  font: inherit;
+}
+.details button {
+  padding: 10px 20px;
+  border: 0;
+  background: #d4f7c8;
+  color: #174f0c;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+.details button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.note {
+  color: #d8f3d2;
+  font-size: 14px;
+}

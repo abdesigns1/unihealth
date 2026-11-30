@@ -1,0 +1,37 @@
+.panel {
+  width: min(100%, 875px);
+  min-height: 698px;
+  border: 1px solid #70816d;
+  background: #222;
+}
+.title {
+  display: flex;
+  min-height: 46px;
+  margin: 0;
+  padding: 4px 38px;
+  align-items: center;
+  background: #103209;
+  color: #f2f5ee;
+  font-size: 24px;
+  font-weight: 500;
+}
+.body {
+  padding: 13px 19px 0;
+}
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: 26px 20px 36px;
+}
+@media (max-width: 800px) {
+  .panel {
+    min-height: 520px;
+  }
+  .title {
+    padding-inline: 20px;
+    font-size: 20px;
+  }
+  .body {
+    padding-inline: 12px;
+  }
+}

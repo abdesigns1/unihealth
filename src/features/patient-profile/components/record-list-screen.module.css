@@ -1,0 +1,99 @@
+.recordRow,
+.simpleRow,
+.hospitalRow {
+  min-height: 157px;
+  border: 1px solid #747874;
+  background: #222;
+  color: #7d837d;
+  font-size: 23px;
+}
+.recordRow + .recordRow,
+.simpleRow + .simpleRow,
+.hospitalRow + .hospitalRow {
+  margin-top: 18px;
+}
+.recordRow {
+  display: grid;
+  padding: 22px 35px;
+  grid-template-columns: 34% 1fr auto;
+  align-items: start;
+  gap: 20px;
+}
+.recordRow .values {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.recordRow small {
+  align-self: center;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.rowActions {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+}
+.rowActions button {
+  padding: 5px 10px;
+  border: 1px solid #9faf9a;
+  background: transparent;
+  color: #d7e5d2;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.rowActions button:hover {
+  background: #423737;
+}
+.simpleRow {
+  display: grid;
+  padding: 28px 25px;
+  grid-template-columns: 50% 1fr;
+  gap: 20px;
+}
+.simpleRow span:first-child {
+  text-align: center;
+}
+.hospitalRow {
+  display: flex;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hospitalRow a {
+  color: inherit;
+  text-decoration: underline;
+}
+.hospitalRow a:hover {
+  color: #d8e5d4;
+}
+@media (max-width: 900px) {
+  .recordRow {
+    grid-template-columns: 1fr 1fr;
+    font-size: 18px;
+  }
+  .recordRow small {
+    grid-column: 2;
+  }
+  .hospitalRow,
+  .simpleRow {
+    font-size: 18px;
+  }
+}
+@media (max-width: 520px) {
+  .recordRow,
+  .simpleRow,
+  .hospitalRow {
+    min-height: 120px;
+  }
+  .recordRow {
+    padding: 18px;
+    gap: 10px;
+  }
+  .recordRow small {
+    white-space: normal;
+  }
+}
