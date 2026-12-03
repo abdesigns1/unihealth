@@ -1,0 +1,35 @@
+.videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.videos[hidden] {
+  display: none;
+}
+
+.videos > div {
+  display: grid;
+  gap: 7px;
+  color: #cfe5c9;
+}
+
+.video {
+  min-height: 240px;
+  border: 1px solid #657b5f;
+  background: #101810;
+  overflow: hidden;
+}
+
+.medicine {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #657b5f;
+}
+
+@media (max-width: 700px) {
+  .videos {
+    grid-template-columns: 1fr;
+  }
+}

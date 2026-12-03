@@ -1,4 +1,4 @@
-import { errorResponse, requestBackend } from "@/lib/server/backend";
+import { asObject, errorResponse, requestBackend } from "@/lib/server/backend";
 import { getSession } from "@/lib/server/session";
 
 export async function GET() {
@@ -14,9 +14,12 @@ export async function GET() {
     const payload = await requestBackend("medical-personnel/profile", {
       token: session.token,
     });
-    return Response.json(payload ?? {}, {
-      headers: { "Cache-Control": "private, no-store" },
-    });
+    return Response.json(
+      { ...(asObject(payload) ?? {}), sessionUserId: session.userId ?? null },
+      {
+        headers: { "Cache-Control": "private, no-store" },
+      },
+    );
   } catch (error) {
     return errorResponse(error);
   }

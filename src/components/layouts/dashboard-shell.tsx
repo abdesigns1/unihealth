@@ -7,6 +7,7 @@ import { CircleUserRound } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { sendAuthRequest } from "@/features/auth/api";
+import { AppointmentAlerts } from "@/features/care/components/appointment-alerts";
 import { PatientAvatar } from "@/features/patient-profile/components/patient-avatar";
 import { HomeBackdrop } from "@/features/public-site/components/home-backdrop";
 import { demoPatient } from "@/mocks/unihealth-demo";
@@ -18,6 +19,9 @@ const patientNavigation = [
   { href: "/patient/medical-records", label: "Medical Records" },
   { href: "/patient/vital-history", label: "Vital History" },
   { href: "/patient/hospitals-visited", label: "Hospitals Visited" },
+  { href: "/patient/practitioners", label: "Book appointment" },
+  { href: "/patient/appointments", label: "Appointments" },
+  { href: "/patient/access-requests", label: "Access Requests" },
 ] as const;
 
 type DashboardShellProps = {
@@ -180,6 +184,30 @@ export function DashboardShell({ children, kind, connected }: DashboardShellProp
                 Patient search
               </Link>
               <Link
+                aria-current={
+                  pathname === "/hospital/appointments" ? "page" : undefined
+                }
+                href="/hospital/appointments"
+              >
+                Appointments
+              </Link>
+              <Link
+                aria-current={
+                  pathname === "/hospital/availability" ? "page" : undefined
+                }
+                href="/hospital/availability"
+              >
+                Availability
+              </Link>
+              <Link
+                aria-current={
+                  pathname === "/hospital/access-requests" ? "page" : undefined
+                }
+                href="/hospital/access-requests"
+              >
+                Record requests
+              </Link>
+              <Link
                 aria-current={pathname === "/hospital/access-logs" ? "page" : undefined}
                 href="/hospital/access-logs"
               >
@@ -223,6 +251,9 @@ export function DashboardShell({ children, kind, connected }: DashboardShellProp
         )}
       </aside>
       <main className={styles.main}>
+        {connected && (
+          <AppointmentAlerts role={isPatient ? "patient" : "practitioner"} />
+        )}
         {children}
         {!connected && (
           <p className={styles.demoNote}>

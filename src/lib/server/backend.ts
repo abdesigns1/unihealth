@@ -70,7 +70,9 @@ export async function requestBackend(
     }
     if (response.status === 403) {
       throw new BackendError(
-        "You do not have access to this information.",
+        typeof object?.error === "string"
+          ? object.error
+          : "You do not have access to this information.",
         403,
         "Forbidden",
       );
@@ -93,7 +95,9 @@ export async function requestBackend(
           ? issues.join("; ")
           : typeof object?.message === "string"
             ? object.message
-            : "The request could not be completed.";
+            : typeof object?.error === "string"
+              ? object.error
+              : "The request could not be completed.";
     throw new BackendError(
       message,
       code === "Route not found" ? 502 : response.status,

@@ -1,6 +1,10 @@
 .page {
   max-width: 1180px;
 }
+.requestSection {
+  max-width: 1180px;
+  margin-bottom: 24px;
+}
 .profilePanel,
 .infoPanel {
   border: 1px solid #687b64;

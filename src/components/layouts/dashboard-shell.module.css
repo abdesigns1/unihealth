@@ -92,10 +92,14 @@
 .hospitalNavigation {
   display: flex;
   align-items: center;
-  gap: 20px;
-  font-size: 16px;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 6px clamp(12px, 1.4vw, 20px);
+  min-width: 0;
+  font-size: 15px;
 }
 .hospitalNavigation a {
+  flex: none;
   color: #285d1d;
   text-decoration: none;
 }
@@ -164,11 +168,25 @@
   padding: 60px clamp(24px, 7.6vw, 110px) 70px;
 }
 .hospitalShell .topbar {
-  justify-content: flex-start;
-  padding-left: 67px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 38px;
 }
 .hospitalShell .topbar strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
   text-transform: uppercase;
+}
+.hospitalShell .patientMeta {
+  width: 100%;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+}
+.hospitalShell .patientMeta button {
+  flex: none;
 }
 @media (max-width: 1150px) {
   .shell {
@@ -230,5 +248,11 @@
   .main {
     min-height: 65svh;
     padding: 28px 18px 60px;
+  }
+  .hospitalShell .topbar {
+    padding: 18px 24px;
+  }
+  .hospitalShell .topbar strong {
+    white-space: normal;
   }
 }

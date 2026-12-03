@@ -1,0 +1,29 @@
+.alert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 980px;
+  margin: 0 auto 24px;
+  padding: 12px 18px;
+  border: 1px solid #79a36c;
+  background: #193b16;
+  color: #def1d9;
+}
+
+.alert p {
+  margin: 4px 0;
+}
+
+.alert a {
+  color: #a6e90b;
+}
+
+.alert button {
+  padding: 8px 12px;
+  border: 1px solid #a6e90b;
+  background: transparent;
+  color: #e7f5e2;
+  cursor: pointer;
+}

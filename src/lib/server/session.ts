@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 
 export type SessionRole = "USER" | "MEDICAL_PERSONNEL";
-export type Session = { token: string; role: SessionRole };
+export type Session = { token: string; role: SessionRole; userId?: string };
 const COOKIE = "unihealth_session";
 const TTL_SECONDS = 60 * 60;
 
@@ -51,7 +51,14 @@ function unsealSession(value: string): Session | null {
       !["USER", "MEDICAL_PERSONNEL"].includes(session.role)
     )
       return null;
-    return { token: session.token, role: session.role };
+    return {
+      token: session.token,
+      role: session.role,
+      userId:
+        typeof session.userId === "string" && session.userId.length <= 100
+          ? session.userId
+          : undefined,
+    };
   } catch {
     return null;
   }

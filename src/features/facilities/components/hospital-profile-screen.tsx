@@ -9,12 +9,14 @@ import styles from "./hospital-profile-screen.module.css";
 type Data = Record<string, unknown>;
 
 type Profile = {
+  practitionerId: string;
   fullName: string;
   email: string;
   phone: string;
   hospitalName: string;
   facilityType: string;
   licenseNumber: string;
+  verificationStatus: string;
   hospitalAddress: string;
   dateOfIncorporation: string;
   branches: string[];
@@ -54,6 +56,16 @@ function profileFromResponse(payload: unknown): Profile {
   const branches = facility.branches ?? hospital.branches;
   const hours = object(facility.workHours ?? hospital.workHours);
   return {
+    practitionerId: first(
+      user.id,
+      facility.userId,
+      personnel.userId,
+      personnel.id,
+      personnel.medicalPersonnelId,
+      data.medicalPersonnelId,
+      data.id,
+      envelope.sessionUserId,
+    ),
     fullName: first(user.fullName, data.fullName, personnel.fullName),
     email: first(user.email, data.email),
     phone: first(user.phone, data.phone),
@@ -66,6 +78,7 @@ function profileFromResponse(payload: unknown): Profile {
     ),
     facilityType: first(facility.facilityType, hospital.facilityType),
     licenseNumber: first(facility.licenseNumber, hospital.licenseNumber),
+    verificationStatus: first(facility.verificationStatus),
     hospitalAddress: first(
       facility.hospitalAddress,
       hospital.address,
@@ -159,6 +172,7 @@ export function HospitalProfileScreen({ connected }: { connected: boolean }) {
             <section className={styles.section}>
               <h2>Personnel</h2>
               <dl>
+                <Detail label="Practitioner ID" value={profile.practitionerId} />
                 <Detail label="Full name" value={profile.fullName} />
                 <Detail label="Email" value={profile.email} />
                 <Detail label="Phone" value={profile.phone} />
@@ -173,6 +187,10 @@ export function HospitalProfileScreen({ connected }: { connected: boolean }) {
                   value={profile.facilityType.replaceAll("_", " ")}
                 />
                 <Detail label="License number" value={profile.licenseNumber} />
+                <Detail
+                  label="Verification status"
+                  value={profile.verificationStatus.replaceAll("_", " ")}
+                />
                 <Detail label="Address" value={profile.hospitalAddress} />
                 <Detail
                   label="Incorporated"

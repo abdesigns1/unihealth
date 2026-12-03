@@ -1,11 +1,6 @@
 import { NextRequest } from "next/server";
 
-import {
-  BackendError,
-  asObject,
-  errorResponse,
-  requestBackend,
-} from "@/lib/server/backend";
+import { asObject, errorResponse, requestBackend } from "@/lib/server/backend";
 import { getSession } from "@/lib/server/session";
 
 export async function POST(request: NextRequest) {
@@ -22,34 +17,28 @@ export async function POST(request: NextRequest) {
     );
   const input: unknown = await request.json().catch(() => null);
   const body = asObject(input);
-  if (typeof body?.patientId !== "string" || typeof body?.accessCode !== "string") {
+  if (
+    typeof body?.patientId !== "string" ||
+    typeof body?.accessCode !== "string" ||
+    !body.patientId.trim() ||
+    !body.accessCode.trim() ||
+    body.patientId.length > 100 ||
+    body.accessCode.length > 100
+  ) {
     return Response.json(
       { message: "Patient ID and access code are required." },
       { status: 400 },
     );
   }
   try {
-    const input = {
-      patientId: body.patientId.trim(),
-      accessCode: body.accessCode.trim(),
-    };
-    // Use the collection's access route. Older deployments may still mount /access.
-    let payload: unknown;
-    try {
-      payload = await requestBackend("medical-personnel/profile", {
-        method: "POST",
-        body: input,
-        token: session.token,
-      });
-    } catch (error) {
-      if (!(error instanceof BackendError) || error.code !== "Route not found")
-        throw error;
-      payload = await requestBackend("medical-personnel/access", {
-        method: "POST",
-        body: input,
-        token: session.token,
-      });
-    }
+    const payload = await requestBackend("medical-personnel/access", {
+      method: "POST",
+      body: {
+        patientId: body.patientId.trim(),
+        accessCode: body.accessCode.trim(),
+      },
+      token: session.token,
+    });
     return Response.json(payload ?? {}, {
       headers: { "Cache-Control": "private, no-store" },
     });

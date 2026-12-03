@@ -55,7 +55,11 @@ async function extractSession(payload: unknown) {
       502,
     );
   }
-  return { token, role: role as SessionRole };
+  return {
+    token,
+    role: role as SessionRole,
+    userId: typeof user?.id === "string" ? user.id : undefined,
+  };
 }
 
 function requestBodyFor(action: string, input: Record<string, unknown>) {
